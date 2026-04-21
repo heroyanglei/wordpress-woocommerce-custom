@@ -1,0 +1,631 @@
+/*
+Theme Name: Power Motors
+Theme URI: https://github.com/heroyanglei/wordpress-woocommerce-custom
+Author: Ray
+Author URI: https://github.com/heroyanglei
+Description: Power Motors - 动力电机电商主题，基于 WooCommerce 构建的现代化电商解决方案
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: power-motors
+Tags: e-commerce, custom-logo, custom-menu, featured-images, threaded-comments
+
+Power Motors 主题 - 动力电机电商网站专用主题
+*/
+
+/* ==========================================================================
+   CSS 变量定义
+   ========================================================================== */
+:root {
+    /* 主色调 */
+    --pm-primary: #2563eb;
+    --pm-primary-dark: #1d4ed8;
+    --pm-primary-light: #3b82f6;
+    
+    /* 辅助色 */
+    --pm-secondary: #10b981;
+    --pm-secondary-dark: #059669;
+    --pm-secondary-light: #34d399;
+    
+    /* 中性色 */
+    --pm-dark: #1e293b;
+    --pm-gray: #64748b;
+    --pm-gray-light: #94a3b8;
+    --pm-light: #f8fafc;
+    --pm-white: #ffffff;
+    
+    /* 功能色 */
+    --pm-success: #22c55e;
+    --pm-warning: #f59e0b;
+    --pm-error: #ef4444;
+    --pm-info: #06b6d4;
+    
+    /* 字体 */
+    --pm-font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --pm-font-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    
+    /* 间距 */
+    --pm-spacing-xs: 0.25rem;
+    --pm-spacing-sm: 0.5rem;
+    --pm-spacing-md: 1rem;
+    --pm-spacing-lg: 1.5rem;
+    --pm-spacing-xl: 2rem;
+    --pm-spacing-2xl: 3rem;
+    
+    /* 圆角 */
+    --pm-radius-sm: 0.25rem;
+    --pm-radius-md: 0.5rem;
+    --pm-radius-lg: 1rem;
+    --pm-radius-full: 9999px;
+    
+    /* 阴影 */
+    --pm-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --pm-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --pm-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    --pm-shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+    
+    /* 过渡 */
+    --pm-transition: all 0.3s ease;
+    
+    /* 容器宽度 */
+    --pm-container: 1200px;
+    --pm-container-narrow: 800px;
+}
+
+/* ==========================================================================
+   基础重置
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--pm-font-primary);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--pm-dark);
+    background-color: var(--pm-white);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+main,
+nav,
+section {
+    display: block;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    font-family: var(--pm-font-heading);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+p {
+    margin: 0 0 1rem 0;
+}
+
+a {
+    color: var(--pm-primary);
+    text-decoration: none;
+    transition: var(--pm-transition);
+}
+
+a:hover {
+    color: var(--pm-primary-dark);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    vertical-align: middle;
+}
+
+ul, ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+/* ==========================================================================
+   布局
+   ========================================================================== */
+.pm-container {
+    width: 100%;
+    max-width: var(--pm-container);
+    margin: 0 auto;
+    padding: 0 var(--pm-spacing-md);
+}
+
+.pm-container-narrow {
+    max-width: var(--pm-container-narrow);
+}
+
+/* ==========================================================================
+   头部
+   ========================================================================== */
+.site-header {
+    background-color: var(--pm-white);
+    box-shadow: var(--pm-shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-top {
+    background-color: var(--pm-dark);
+    color: var(--pm-white);
+    padding: var(--pm-spacing-xs) 0;
+    font-size: 0.875rem;
+}
+
+.header-main {
+    padding: var(--pm-spacing-md) 0;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pm-spacing-lg);
+}
+
+.site-logo a {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--pm-primary);
+}
+
+.site-logo img {
+    height: 50px;
+    width: auto;
+}
+
+/* 导航 */
+.main-navigation {
+    flex: 1;
+}
+
+.main-navigation ul {
+    display: flex;
+    gap: var(--pm-spacing-lg);
+}
+
+.main-navigation li {
+    position: relative;
+}
+
+.main-navigation a {
+    display: block;
+    padding: var(--pm-spacing-sm) 0;
+    color: var(--pm-dark);
+    font-weight: 500;
+}
+
+.main-navigation a:hover {
+    color: var(--pm-primary);
+}
+
+/* 子菜单 */
+.main-navigation .sub-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 200px;
+    background-color: var(--pm-white);
+    box-shadow: var(--pm-shadow-lg);
+    border-radius: var(--pm-radius-md);
+    padding: var(--pm-spacing-sm) 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: var(--pm-transition);
+    z-index: 100;
+}
+
+.main-navigation li:hover > .sub-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.main-navigation .sub-menu a {
+    padding: var(--pm-spacing-sm) var(--pm-spacing-md);
+}
+
+/* 移动端菜单按钮 */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    padding: var(--pm-spacing-sm);
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: var(--pm-dark);
+    margin: 5px 0;
+    transition: var(--pm-transition);
+}
+
+/* ==========================================================================
+   主内容区域
+   ========================================================================== */
+.site-content {
+    min-height: 60vh;
+}
+
+.content-area {
+    padding: var(--pm-spacing-2xl) 0;
+}
+
+/* 文章卡片 */
+.post-card,
+.product-card {
+    background-color: var(--pm-white);
+    border-radius: var(--pm-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--pm-shadow-sm);
+    transition: var(--pm-transition);
+}
+
+.post-card:hover,
+.product-card:hover {
+    box-shadow: var(--pm-shadow-md);
+    transform: translateY(-4px);
+}
+
+.post-card-thumbnail,
+.product-card-thumbnail {
+    aspect-ratio: 16/9;
+    overflow: hidden;
+}
+
+.post-card-thumbnail img,
+.product-card-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--pm-transition);
+}
+
+.post-card:hover .post-card-thumbnail img,
+.product-card:hover .product-card-thumbnail img {
+    transform: scale(1.05);
+}
+
+.post-card-content,
+.product-card-content {
+    padding: var(--pm-spacing-lg);
+}
+
+.post-card-title,
+.product-card-title {
+    font-size: 1.25rem;
+    margin-bottom: var(--pm-spacing-sm);
+}
+
+.post-card-title a,
+.product-card-title a {
+    color: var(--pm-dark);
+}
+
+.post-card-title a:hover,
+.product-card-title a:hover {
+    color: var(--pm-primary);
+}
+
+/* ==========================================================================
+   页脚
+   ========================================================================== */
+.site-footer {
+    background-color: var(--pm-dark);
+    color: var(--pm-white);
+    padding: var(--pm-spacing-2xl) 0 0 0;
+}
+
+.footer-widgets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--pm-spacing-xl);
+    padding-bottom: var(--pm-spacing-xl);
+}
+
+.footer-widget-title {
+    color: var(--pm-white);
+    font-size: 1.125rem;
+    margin-bottom: var(--pm-spacing-md);
+}
+
+.footer-widget ul li {
+    margin-bottom: var(--pm-spacing-sm);
+}
+
+.footer-widget a {
+    color: var(--pm-gray-light);
+}
+
+.footer-widget a:hover {
+    color: var(--pm-primary);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: var(--pm-spacing-lg) 0;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--pm-gray-light);
+}
+
+/* ==========================================================================
+   WooCommerce 样式
+   ========================================================================== */
+.woocommerce ul.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--pm-spacing-lg);
+}
+
+.woocommerce ul.products li.product {
+    text-align: center;
+    background: var(--pm-white);
+    border-radius: var(--pm-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--pm-shadow-sm);
+    transition: var(--pm-transition);
+}
+
+.woocommerce ul.products li.product:hover {
+    box-shadow: var(--pm-shadow-md);
+    transform: translateY(-4px);
+}
+
+.woocommerce ul.products li.product a img {
+    margin: 0;
+}
+
+.woocommerce ul.products li.product .woocommerce-loop-product__title {
+    font-size: 1.125rem;
+    padding: var(--pm-spacing-md) var(--pm-spacing-md) 0;
+    color: var(--pm-dark);
+}
+
+.woocommerce ul.products li.product .price {
+    color: var(--pm-primary);
+    font-weight: 600;
+    padding: 0 var(--pm-spacing-md);
+}
+
+.woocommerce ul.products li.product .price del {
+    color: var(--pm-gray-light);
+    font-weight: 400;
+}
+
+.woocommerce ul.products li.product .price ins {
+    text-decoration: none;
+}
+
+.woocommerce ul.products li.product a.button {
+    background-color: var(--pm-primary);
+    color: var(--pm-white);
+    border-radius: var(--pm-radius-md);
+    margin: var(--pm-spacing-md);
+    padding: var(--pm-spacing-sm) var(--pm-spacing-lg);
+    transition: var(--pm-transition);
+}
+
+.woocommerce ul.products li.product a.button:hover {
+    background-color: var(--pm-primary-dark);
+}
+
+/* 单产品页面 */
+.woocommerce div.product div.images img {
+    border-radius: var(--pm-radius-lg);
+}
+
+.woocommerce div.product .product_title {
+    font-size: 2rem;
+    margin-bottom: var(--pm-spacing-md);
+}
+
+.woocommerce div.product p.price {
+    font-size: 1.5rem;
+    color: var(--pm-primary);
+    margin-bottom: var(--pm-spacing-lg);
+}
+
+.woocommerce div.product .woocommerce-product-details__short-description {
+    margin-bottom: var(--pm-spacing-lg);
+}
+
+.woocommerce div.product form.cart .button {
+    background-color: var(--pm-primary);
+    color: var(--pm-white);
+    border-radius: var(--pm-radius-md);
+    padding: var(--pm-spacing-md) var(--pm-spacing-xl);
+    transition: var(--pm-transition);
+}
+
+.woocommerce div.product form.cart .button:hover {
+    background-color: var(--pm-primary-dark);
+}
+
+/* 购物车 */
+.woocommerce-cart-form {
+    border-radius: var(--pm-radius-lg);
+    overflow: hidden;
+}
+
+.woocommerce table.shop_table {
+    border: none;
+}
+
+.woocommerce table.shop_table th,
+.woocommerce table.shop_table td {
+    padding: var(--pm-spacing-md);
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.woocommerce input.button {
+    background-color: var(--pm-primary);
+    color: var(--pm-white);
+    border-radius: var(--pm-radius-md);
+    transition: var(--pm-transition);
+}
+
+.woocommerce input.button:hover {
+    background-color: var(--pm-primary-dark);
+}
+
+/* 按钮样式 */
+.woocommerce a.button,
+.woocommerce button.button,
+.woocommerce input.button {
+    background-color: var(--pm-primary);
+    color: var(--pm-white);
+    border-radius: var(--pm-radius-md);
+    transition: var(--pm-transition);
+}
+
+.woocommerce a.button:hover,
+.woocommerce button.button:hover,
+.woocommerce input.button:hover {
+    background-color: var(--pm-primary-dark);
+}
+
+/* ==========================================================================
+   按钮
+   ========================================================================== */
+.pm-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--pm-spacing-sm) var(--pm-spacing-lg);
+    border-radius: var(--pm-radius-md);
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--pm-transition);
+    border: none;
+}
+
+.pm-btn-primary {
+    background-color: var(--pm-primary);
+    color: var(--pm-white);
+}
+
+.pm-btn-primary:hover {
+    background-color: var(--pm-primary-dark);
+    color: var(--pm-white);
+}
+
+.pm-btn-secondary {
+    background-color: var(--pm-secondary);
+    color: var(--pm-white);
+}
+
+.pm-btn-secondary:hover {
+    background-color: var(--pm-secondary-dark);
+    color: var(--pm-white);
+}
+
+.pm-btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--pm-primary);
+    color: var(--pm-primary);
+}
+
+.pm-btn-outline:hover {
+    background-color: var(--pm-primary);
+    color: var(--pm-white);
+}
+
+/* ==========================================================================
+   响应式设计
+   ========================================================================== */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+    
+    .main-navigation {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--pm-white);
+        box-shadow: var(--pm-shadow-lg);
+        padding: var(--pm-spacing-md);
+        display: none;
+    }
+    
+    .main-navigation.active {
+        display: block;
+    }
+    
+    .main-navigation ul {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .main-navigation a {
+        padding: var(--pm-spacing-md);
+        border-bottom: 1px solid #e5e7eb;
+    }
+    
+    .main-navigation .sub-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        padding-left: var(--pm-spacing-md);
+    }
+    
+    .woocommerce ul.products {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-widgets {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.25rem; }
+}
